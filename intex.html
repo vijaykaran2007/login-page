@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier | Authentication</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- TOP HUD -->
+  <header class="hud">
+    <span class="brand">VIJAY<span>.</span></span>
+    <button type="button" class="hud-btn" id="litBtn">
+      Lamp: On
+    </button>
+  </header>
+
+  <!-- LAMP -->
+  <div class="lamp">
+    <div class="cone" id="cone"></div>
+
+    <svg class="lamp-svg" viewBox="0 0 240 164" fill="none">
+      <line x1="120" y1="0" x2="120" y2="62"
+        stroke="#2a2724" stroke-width="2.5"/>
+
+      <rect x="112" y="60" width="16" height="12"
+        rx="2" fill="#c9a262"/>
+
+      <path d="M106 72 C90 78 68 96 56 122
+      C82 128 158 128 184 122
+      C172 96 150 78 134 72Z"
+        fill="#171614" stroke="rgba(255,255,255,.1)"/>
+
+      <ellipse cx="120" cy="122" rx="64" ry="8"
+        fill="#5a462b"/>
+
+      <g class="cord-btn" id="cordBtn" role="button"
+        tabindex="0" aria-label="Pull cord to toggle lamp">
+
+        <line x1="120" y1="124" x2="120" y2="148"
+          stroke="#4a443c" stroke-width="1.4"/>
+
+        <rect x="116" y="146" width="8" height="15"
+          rx="2" fill="#e6d5b8"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- MAIN CARD -->
+  <main class="plate" aria-label="Atelier Authentication">
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active"
+        id="tabIn" role="tab" aria-selected="true">
+        Sign In
+      </button>
+
+      <button type="button" class="tab"
+        id="tabUp" role="tab" aria-selected="false">
+        Create Account
+      </button>
+    </div>
+
+    <div class="heading">
+      <p class="eyebrow">WELCOME TO ATELIER</p>
+
+      <h1 id="title">Welcome back</h1>
+
+      <p class="sub" id="sub">
+        Enter your credentials to enter the studio.
+      </p>
+    </div>
+
+    <form id="authForm" novalidate>
+
+      <!-- NAME -->
+      <div class="field" id="nameField" hidden>
+        <label for="nameIn">
+          Full name <span class="err" id="nameErr"></span>
+        </label>
+
+        <input
+          id="nameIn"
+          type="text"
+          autocomplete="name"
+          placeholder="Enter your name">
+      </div>
+
+      <!-- EMAIL -->
+      <div class="field" id="emailField">
+        <label for="emailIn">
+          Email <span class="err" id="emailErr"></span>
+        </label>
+
+        <input
+          id="emailIn"
+          type="email"
+          autocomplete="email"
+          placeholder="Enter your email"
+          required>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="field" id="passField">
+        <label for="passIn">
+          Password <span class="err" id="passErr"></span>
+        </label>
+
+        <div class="pw-box">
+          <input
+            id="passIn"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required>
+
+          <button type="button" class="eye"
+            id="eyeBtn" aria-label="Show password"
+            aria-pressed="false">
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="cta" id="submitBtn">
+        Sign In
+      </button>
+
+      <p class="status" id="status"
+        role="status" aria-live="polite" hidden></p>
+
+    </form>
+
+    <div class="bottom-note">
+      <span>SECURE ACCESS</span>
+      <span>✦</span>
+      <span>EST. 2026</span>
+    </div>
+
+  </main>
+
+  <footer>
+    Crafted with <span>🤍</span> by VIJAY
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
